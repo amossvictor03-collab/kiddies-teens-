@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration-Kiddies Teens Fans Club</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+
+<header>
+    <h2>Kiddies Teens Fans Club</h2>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="registration.html">Registration</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section class="registration">
+
+    <h1>School Registration Form</h1>
+
+    <p>
+        Register your school with Kiddies Teens Fans Club and give your students
+        the opportunity to participate in educational programmes, talent
+        development, excursions, competitions, holiday coaching, and many more
+        exciting activities.
+    </p>
+
+    <form>
+
+        <label for="school">School Name</label><br>
+        <input type="text" id="school" name="school"
+        placeholder="Enter School Name" required>
+
+        <br><br>
+
+        <label for="address">School Address</label><br>
+        <input type="text" id="address" name="address"
+        placeholder="Enter School Address" required>
+
+        <br><br>
+
+        <label for="state">State</label><br>
+
+        <select id="state" name="state"  onchange="updateLGA()" required>
+
+            <option value="">Select State</option>
+
+            <option>Abia</option>
+            <option>Adamawa</option>
+            <option>Akwa Ibom</option>
+            <option>Anambra</option>
+            <option>Bauchi</option>
+            <option>Bayelsa</option>
+            <option>Benue</option>
+            <option>Borno</option>
+            <option>Cross River</option>
+            <option>Delta</option>
+            <option>Ebonyi</option>
+            <option>Edo</option>
+            <option>Ekiti</option>
+            <option>Enugu</option>
+            <option>Gombe</option>
+            <option>Imo</option>
+            <option>Jigawa</option>
+            <option>Kaduna</option>
+            <option>Kano</option>
+            <option>Katsina</option>
+            <option>Kebbi</option>
+            <option>Kogi</option>
+            <option>Kwara</option>
+            <option>Lagos</option>
+            <option>Nasarawa</option>
+            <option>Niger</option>
+            <option>Ogun</option>
+            <option>Ondo</option>
+            <option>Osun</option>
+            <option>Oyo</option>
+            <option>Plateau</option>
+            <option>Rivers</option>
+            <option>Sokoto</option>
+            <option>Taraba</option>
+            <option>Yobe</option>
+            <option>Zamfara</option>
+            <option>FCT Abuja</option>
+
+        </select>
+
+        <br><br>
+
+        <label for="lga">Local Government Area (LGA)</label><br>
+
+        <select id="lga" name="lga" required>
+
+            <option value="">Select LGA</option>
+
+            
+        </select>
+
+        <br><br>
+
+        <label for="students">Number of Students</label><br>
+
+<input
+    type="number"
+    id="students"
+    name="students"
+    min="10"
+    max="1000"
+    placeholder="Enter number of students"
+     oninput="calculateAmount()"
+    required>
+    <br><br>
+
+    <label for="totalAmount">Total amount to pay (₦)</label><br>
+<input type="text"
+id="totalAmount"
+name="totalAmount"
+readonly
+placeholder="₦0">
+
+
+
+    
+        <label for="phone">School Phone Number</label><br>
+        <input type="tel" id="phone" name="phone"
+        placeholder="Enter School Phone Number" required>
+
+        <br><br>
+
+        <label for="email">School Email Address</label><br>
+        <input type="email" id="email" name="email"
+        placeholder="Enter School Email Address" required>
+
+        <br><br>
+
+    
+ 
+
+    <br>
+    <h2>Payment Details</h2>
+
+<p>Please make your registration payment to the account below before submitting your registration form.</p>
+
+<p><strong>Bank Name:</strong> Access Bank</p>
+<p><strong>Account Name:</strong> IC Patmos Ventures</p>
+<p><strong>Account Number:</strong> 0047026569</p>
+
+<br>
+
+<label for="reference">Payment Reference / Transaction ID</label><br>
+
+<input type="text"
+       id="reference"
+       name="reference"
+       placeholder="Enter payment reference"
+       required>
+
+<br><br>
+
+<label for="payment">Upload Proof of Payment</label><br>
+
+<input type="file"
+       id="payment"
+       name="payment"
+       accept=".jpg,.jpeg,.png,.pdf"
+       required>
+
+<br><br>
+<input type="submit" value="Register School">
+
+    <h2>Welcome Package</h2>
+
+    <p>
+        After your school's registration has been successfully completed and
+        confirmed, your Welcome Package will be delivered within
+        <strong>7 working days (one week)</strong>.
+    </p>
+    <p>Expected Welcome Package Delivery: <strong id="deliveryDate"></strong></p>
+
+    <p>
+        The Welcome Package includes:
+    </p>
+
+    <ul>
+        <li>Official custom made school bag</li>
+        <li>half pack of our product(12 pieces)</li>
+        <li>Our custom made pen</li>
+        <li>Our custom made T-Shirt</li>
+        <li>Our cutom made wrist band </li>
+        <li>Activity Calendar</li>
+    </ul>
+ </form>
+</section>
+
+<footer>
+    <p>&copy; 2026 Kiddies Teens Fans Club. All Rights Reserved.</p>
+</footer>
+
+
+<script>
+
+function calculateAmount() {
+
+    let students = Number( document.getElementById("students").value);
+
+    let amountPerStudent = 8000;
+
+    let total = students * amountPerStudent;
+
+    document.getElementById("totalAmount").value =
+        "₦" + total.toLocaleString();
+}
+// calculate expected delivery d
+let delivery= new Date()
+delivery.setDate(delivery.getDate() + 7);
+let option= {
+    day:"numeric",
+    month: "long",
+    year:"numeric",
+};
+document.getElementById("deliveryDate").textContent =
+delivery.toLocaleDateString("en-GB", option);
+function updateLGA() {
+
+    const state = document.getElementById("state").value;
+    console.log(state);
+    console.log(lgas[state]);
+    const lga = document.getElementById("lga");
+
+    // Clear previous LGAs
+    lga.innerHTML = '<option value="">Select LGA</option>';
+
+    if (lgas[state]) {
+
+        lgas[state].forEach(function(area) {
+
+            let option = document.createElement("option");
+            option.value = area;
+            option.textContent = area;
+
+            lga.appendChild(option);
+
+        });
+
+    }
+
+
+
+
+
+    }
+const lgas={  
+    "Enugu": [
+        "Aninri", 
+        "Awgu",
+        "Enugu East",
+        "Enugu North",
+        "Enugu South",
+        "Ezeagu",
+        "Igbo-Etiti",
+        "Igbo-Eze North",
+        "Igbo-Eze South",
+        "Isi-Uzo",
+        "Nkanu East",
+        "Nkanu West",
+        "Nsukka",
+        "Oji River",
+        "Udenu",
+        "Udi",
+        "Uzo-Uwani"
+    ],
+
+    "Lagos": [
+        "Agege",
+        "Ajeromi-Ifelodun",
+        "Alimosho",
+        "Amuwo-Odofin",
+        "Apapa",
+        "Badagry",
+        "Epe",
+        "Eti-Osa",
+        "Ibeju-Lekki",
+        "Ifako-Ijaiye",
+        "Ikeja",
+        "Ikorodu",
+        "Kosofe",
+        "Lagos Island",
+        "Lagos Mainland",
+        "Mushin",
+        "Ojo",
+        "Oshodi-Isolo",
+        "Shomolu",
+        "Surulere"
+    ],
+
+    "FCT Abuja": [
+        "Abaji",
+        "Abuja Municipal",
+        "Bwari",
+        "Gwagwalada",
+        "Kuje",
+        "Kwali"
+    ],
+    
+};
+</script>
+
+</body>
+</html>
